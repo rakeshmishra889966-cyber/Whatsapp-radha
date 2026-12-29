@@ -11,214 +11,131 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-void: #04060e;
-      --glass-panel: rgba(14, 18, 36, 0.78);
-      --glass-card: rgba(255, 255, 255, 0.05);
-      --glass-border: rgba(255, 255, 255, 0.13);
+      --glass-panel: rgba(14, 18, 36, 0.82);
+      --glass-card: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.14);
       --neon-mint: #00f5a0;
       --neon-cyan: #00d9f5;
       --neon-violet: #a855f7;
-      --neon-pink: #ec4899;
-      --bubble-sent: linear-gradient(135deg, #00c6ff 0%, #0072ff 50%, #7c3aed 100%);
-      --bubble-recv: rgba(26, 32, 60, 0.9);
+      --bubble-sent: linear-gradient(135deg, #00c6ff, #0072ff, #7c3aed);
+      --bubble-recv: rgba(26, 32, 60, 0.92);
       --text-main: #f8fafc;
       --text-dim: #94a3b8;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-
     body {
-      background: radial-gradient(circle at 10% 15%, #1e1145 0%, #04060e 45%, #041c2c 100%);
-      color: var(--text-main);
-      height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
+      background: radial-gradient(circle at 15% 15%, #1e1145 0%, #04060e 50%, #041c2c 100%);
+      color: var(--text-main); height: 100dvh; display: flex; justify-content: center; align-items: center; overflow: hidden;
     }
-
-    .aura { position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0; }
-    .aura-1 { width: 380px; height: 380px; background: rgba(168, 85, 247, 0.25); top: -80px; left: -60px; }
-    .aura-2 { width: 360px; height: 360px; background: rgba(0, 245, 160, 0.2); bottom: -80px; right: -60px; }
-
     .login-overlay {
-      position: fixed; inset: 0; z-index: 3000;
-      background: rgba(4, 6, 14, 0.92); backdrop-filter: blur(20px);
+      position: fixed; inset: 0; z-index: 3000; background: rgba(4, 6, 14, 0.94);
       display: flex; align-items: center; justify-content: center; padding: 20px;
     }
     .login-card {
-      width: min(400px, 100%); background: var(--glass-panel);
-      border: 1px solid var(--glass-border); border-radius: 28px;
-      padding: 32px 26px; text-align: center;
-      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+      width: min(390px, 100%); background: var(--glass-panel); border: 1px solid var(--glass-border);
+      border-radius: 26px; padding: 30px 24px; text-align: center; box-shadow: 0 25px 60px rgba(0,0,0,0.75);
     }
     .login-card h2 { font-size: 1.5rem; margin-bottom: 8px; }
-    .login-card p { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 22px; }
+    .login-card p { color: var(--text-dim); font-size: 0.88rem; margin-bottom: 20px; }
     .login-card input {
-      width: 100%; padding: 14px 16px; border-radius: 16px;
-      background: var(--glass-card); border: 1px solid var(--glass-border);
-      color: #fff; font-size: 0.95rem; outline: none; margin-bottom: 14px;
+      width: 100%; padding: 14px; border-radius: 14px; background: var(--glass-card);
+      border: 1px solid var(--glass-border); color: #fff; font-size: 0.95rem; outline: none; margin-bottom: 14px;
     }
-    .login-card input:focus { border-color: var(--neon-mint); }
     .login-btn {
-      width: 100%; padding: 14px; border-radius: 16px; border: none;
+      width: 100%; padding: 14px; border-radius: 14px; border: none;
       background: linear-gradient(135deg, var(--neon-mint), var(--neon-cyan));
       color: #031217; font-weight: 800; font-size: 1rem; cursor: pointer;
     }
-
     .app-shell {
-      position: relative; z-index: 1;
-      width: 100%; max-width: 1260px; height: 96dvh;
-      display: flex;
-      background: var(--glass-panel);
-      backdrop-filter: blur(26px);
-      border: 1px solid var(--glass-border);
-      border-radius: 28px;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
-      overflow: hidden;
+      width: 100%; max-width: 1200px; height: 96dvh; display: flex; background: var(--glass-panel);
+      backdrop-filter: blur(22px); border: 1px solid var(--glass-border); border-radius: 26px; overflow: hidden;
     }
-
-    .sidebar {
-      width: 360px; border-right: 1px solid var(--glass-border);
-      display: flex; flex-direction: column; background: rgba(8, 11, 24, 0.65);
-    }
-    .top-bar {
-      height: 74px; padding: 0 18px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--glass-border);
-    }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.15rem; }
-    .brand-tag {
-      background: linear-gradient(135deg, var(--neon-mint), var(--neon-cyan));
-      color: #031217; font-size: 0.68rem; font-weight: 800; padding: 3px 9px; border-radius: 20px;
-    }
-    .id-chip {
-      background: rgba(0, 245, 160, 0.12); border: 1px solid rgba(0, 245, 160, 0.35);
-      color: var(--neon-mint); font-size: 0.74rem; font-weight: 700;
-      padding: 6px 11px; border-radius: 12px; cursor: pointer;
-    }
-
-    .search-box { padding: 12px 16px; }
-    .search-box input {
-      width: 100%; padding: 11px 16px; border-radius: 16px;
-      background: var(--glass-card); border: 1px solid var(--glass-border);
-      color: var(--text-main); outline: none; font-size: 0.9rem;
-    }
-
-    .chat-list { flex: 1; overflow-y: auto; padding: 4px 12px; }
-    .chat-item {
-      display: flex; align-items: center; gap: 13px; padding: 12px;
-      border-radius: 20px; margin-bottom: 6px; cursor: pointer; transition: 0.2s;
-      border: 1px solid transparent;
-    }
-    .chat-item:hover { background: rgba(255, 255, 255, 0.05); }
-    .chat-item.active {
-      background: linear-gradient(135deg, rgba(0, 217, 245, 0.16), rgba(168, 85, 247, 0.14));
-      border-color: rgba(0, 217, 245, 0.4);
-    }
-
-    .avatar-3d {
-      position: relative; width: 50px; height: 50px; border-radius: 50%; padding: 2px;
-      background: linear-gradient(135deg, var(--neon-mint), var(--neon-violet)); flex-shrink: 0;
-    }
-    .avatar-3d img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #141a35; }
-    .live-dot {
-      position: absolute; bottom: 1px; right: 1px; width: 12px; height: 12px;
-      background: var(--neon-mint); border: 2px solid #090c1c; border-radius: 50%;
-    }
-
-    .chat-meta { flex: 1; min-width: 0; }
-    .chat-name { font-weight: 700; font-size: 0.96rem; margin-bottom: 3px; }
-    .chat-sub { font-size: 0.8rem; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .chat-window { flex: 1; display: flex; flex-direction: column; position: relative; }
-    .chat-header {
-      height: 74px; padding: 0 20px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--glass-border);
-      background: rgba(12, 16, 32, 0.72);
-    }
-    .header-left { display: flex; align-items: center; gap: 13px; }
-    .back-btn { display: none; background: none; border: none; color: white; font-size: 1.4rem; cursor: pointer; }
-    .header-btns { display: flex; gap: 10px; }
-
+    .sidebar { width: 340px; border-right: 1px solid var(--glass-border); display: flex; flex-direction: column; background: rgba(8,11,24,0.65); }
+    .top-bar { height: 70px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--glass-border); }
+    .brand { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+    .badge { background: linear-gradient(135deg, var(--neon-mint), var(--neon-cyan)); color: #031217; font-size: 0.66rem; padding: 3px 8px; border-radius: 20px; font-weight: 800; }
+    .id-chip { background: rgba(0,245,160,0.12); border: 1px solid rgba(0,245,160,0.35); color: var(--neon-mint); font-size: 0.72rem; font-weight: 700; padding: 6px 10px; border-radius: 12px; cursor: pointer; }
+    .chat-list { flex: 1; overflow-y: auto; padding: 10px; }
+    .chat-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 18px; cursor: pointer; margin-bottom: 6px; }
+    .chat-item.active, .chat-item:hover { background: rgba(0, 217, 245, 0.14); }
+    .avatar { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--neon-mint); background: #141a35; }
+    .chat-window { flex: 1; display: flex; flex-direction: column; }
+    .chat-header { height: 70px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--glass-border); background: rgba(12,16,32,0.75); }
+    .header-left { display: flex; align-items: center; gap: 12px; }
+    .back-btn { display: none; background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+    .header-btns { display: flex; gap: 8px; }
     .glow-btn {
-      height: 42px; padding: 0 15px; border-radius: 15px;
-      background: linear-gradient(135deg, rgba(0, 245, 160, 0.16), rgba(0, 217, 245, 0.16));
-      border: 1px solid rgba(0, 245, 160, 0.4);
-      color: var(--neon-mint); font-weight: 700; font-size: 0.84rem;
-      cursor: pointer; display: flex; align-items: center; gap: 7px; transition: 0.2s;
+      height: 40px; padding: 0 14px; border-radius: 14px; background: rgba(0,245,160,0.15);
+      border: 1px solid rgba(0,245,160,0.4); color: var(--neon-mint); font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
-    .glow-btn:hover {
-      background: linear-gradient(135deg, var(--neon-mint), var(--neon-cyan));
-      color: #031217;
-    }
-
-    .messages-area {
-      flex: 1; padding: 22px; overflow-y: auto;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .empty-state { margin: auto; text-align: center; color: var(--text-dim); max-width: 300px; }
-    .msg {
-      max-width: 72%; padding: 12px 16px; border-radius: 20px;
-      font-size: 0.94rem; line-height: 1.48; position: relative;
-      animation: popMsg 0.2s ease-out;
-    }
-    @keyframes popMsg { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-
-    .msg.sent {
-      align-self: flex-end; background: var(--bubble-sent); color: #fff;
-      border-bottom-right-radius: 6px;
-    }
-    .msg.recv {
-      align-self: flex-start; background: var(--bubble-recv);
-      border: 1px solid var(--glass-border); border-bottom-left-radius: 6px;
-    }
+    .messages-area { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 72%; padding: 11px 15px; border-radius: 18px; font-size: 0.93rem; line-height: 1.45; }
+    .msg.sent { align-self: flex-end; background: var(--bubble-sent); border-bottom-right-radius: 4px; }
+    .msg.recv { align-self: flex-start; background: var(--bubble-recv); border: 1px solid var(--glass-border); border-bottom-left-radius: 4px; }
     .msg.sticker { background: transparent !important; border: none !important; padding: 2px; }
-    .msg.sticker img { width: 92px; height: 92px; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.5)); }
-    .msg-time { display: block; text-align: right; font-size: 0.68rem; opacity: 0.72; margin-top: 4px; }
-
-    .emoji-drawer {
-      display: none; padding: 14px 18px;
-      background: rgba(11, 15, 30, 0.96); border-top: 1px solid var(--glass-border);
-      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 10px;
-      max-height: 210px; overflow-y: auto;
-    }
+    .msg.sticker img { width: 88px; height: 88px; }
+    .msg-time { display: block; text-align: right; font-size: 0.66rem; opacity: 0.7; margin-top: 4px; }
+    .emoji-drawer { display: none; padding: 12px; background: #0b0f1e; border-top: 1px solid var(--glass-border); grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 8px; }
     .emoji-drawer.open { display: grid; }
-    .emoji-card {
-      background: var(--glass-card); border: 1px solid var(--glass-border);
-      border-radius: 16px; padding: 8px; cursor: pointer; display: grid; place-items: center;
-    }
-    .emoji-card:hover { background: rgba(0, 217, 245, 0.2); transform: scale(1.1); }
-    .emoji-card img { width: 40px; height: 40px; }
-
-    .composer {
-      padding: 14px 18px; background: rgba(12, 16, 32, 0.8);
-      border-top: 1px solid var(--glass-border);
-      display: flex; align-items: center; gap: 10px;
-    }
-    .icon-circle {
-      width: 44px; height: 44px; border-radius: 15px;
-      background: var(--glass-card); border: 1px solid var(--glass-border);
-      color: var(--text-main); font-size: 1.2rem; cursor: pointer; display: grid; place-items: center;
-    }
-    .composer input {
-      flex: 1; padding: 13px 18px; border-radius: 18px;
-      background: var(--glass-card); border: 1px solid var(--glass-border);
-      color: var(--text-main); outline: none; font-size: 0.95rem;
-    }
-    .send-btn {
-      width: 48px; height: 48px; border-radius: 16px; border: none;
-      background: linear-gradient(135deg, var(--neon-mint), var(--neon-cyan));
-      color: #031217; font-size: 1.25rem; font-weight: 800; cursor: pointer;
-    }
-
-    .ar-studio {
-      display: none; position: fixed; inset: 0; background: #03050c;
-      z-index: 2000; flex-direction: column; align-items: center; justify-content: center;
-    }
+    .emoji-card { background: var(--glass-card); border-radius: 14px; padding: 6px; cursor: pointer; display: grid; place-items: center; }
+    .emoji-card img { width: 38px; height: 38px; }
+    .composer { padding: 12px 16px; background: rgba(12,16,32,0.85); border-top: 1px solid var(--glass-border); display: flex; gap: 10px; }
+    .icon-btn { width: 44px; height: 44px; border-radius: 14px; background: var(--glass-card); border: 1px solid var(--glass-border); color: #fff; font-size: 1.2rem; cursor: pointer; }
+    .composer input { flex: 1; padding: 12px 16px; border-radius: 16px; background: var(--glass-card); border: 1px solid var(--glass-border); color: #fff; outline: none; }
+    .send-btn { width: 46px; height: 46px; border-radius: 14px; border: none; background: linear-gradient(135deg, var(--neon-mint), var(--neon-cyan)); color: #031217; font-weight: 800; font-size: 1.2rem; cursor: pointer; }
+    .ar-studio { display: none; position: fixed; inset: 0; background: #03050c; z-index: 2000; flex-direction: column; align-items: center; justify-content: center; }
     .ar-studio.active { display: flex; }
     #remoteVideo { width: 100%; height: 100%; object-fit: cover; }
+    .self-box { position: absolute; top: 20px; right: 20px; width: 155px; height: 215px; border-radius: 20px; overflow: hidden; border: 2px solid var(--neon-mint); }
+    .self-box.solo { position: relative; top: auto; right: auto; width: min(92vw, 480px); height: min(66dvh, 600px); }
+    #arCanvas { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+    #rawCamera { display: none; }
+    .effects-dock { position: absolute; bottom: 96px; width: min(95vw, 680px); background: rgba(12,16,32,0.88); border: 1px solid var(--glass-border); border-radius: 20px; padding: 10px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .dock-row { display: flex; align-items: center; gap: 8px; overflow-x: auto; }
+    .fx-chip { padding: 6px 12px; border-radius: 12px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.07); color: #fff; font-size: 0.76rem; white-space: nowrap; cursor: pointer; }
+    .fx-chip.selected { background: linear-gradient(135deg, var(--neon-mint), var(--neon-cyan)); color: #031217; font-weight: 800; }
+    .call-controls { position: absolute; bottom: 22px; display: flex; gap: 16px; background: rgba(18,22,41,0.92); padding: 10px 24px; border-radius: 40px; }
+    .ctrl-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: rgba(255,255,255,0.12); color: #fff; font-size: 1.2rem; cursor: pointer; }
+    .ctrl-btn.hangup { background: #ef4444; }
+    @media (max-width: 768px) {
+      .app-shell { height: 100dvh; border-radius: 0; }
+      .sidebar { width: 100%; }
+      .chat-window { display: none; width: 100%; }
+      .app-shell.mobile-open .sidebar { display: none; }
+      .app-shell.mobile-open .chat-window { display: flex; }
+      .back-btn { display: block; }
+    }
+  </style>
+</head>
+<body>
 
-    .self-preview-box {
-      position: absolute; top: 20px; right: 20px;
+<div class="login-overlay" id="loginOverlay">
+  <div class="login-card">
+    <h2>NeonVibe 3D ✨</h2>
+    <p>Enter your name to open 3D Chat & AR Video Calls</p>
+    <input type="text" id="usernameInput" placeholder="Your Name (e.g. Rakesh)" maxlength="20" onkeypress="if(event.key==='Enter') joinApp()">
+    <button class="login-btn" onclick="joinApp()">Enter Chat & Video</button>
+  </div>
+</div>
+
+<div class="app-shell" id="appShell">
+  <aside class="sidebar">
+    <div class="top-bar">
+      <div class="brand"><span>NeonVibe</span><span class="badge">3D</span></div>
+      <div class="id-chip" id="myCallIdChip">ID: Loading...</div>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+  </aside>
+
+  <main class="chat-window">
+    <div class="chat-header">
+      <div class="header-left">
+        <button class="back-btn" onclick="closeMobileChat()">←</button>
+        <img class="avatar" id="activeAvatar" src="https://dicebear.com" alt="avatar">
+        <div>
+          <div style="font-weight:700;" id="activeName">Select a Friend</div>
+          <div style="font-size:0.78rem;color:var(--neon-mint);" id="activeStatus">Online</div>
+        </div>
+      </div>
+      <div class="header-btns">
+        <button class="glow-btn" onclick="openARStudio(true)">✨ AR Studio</button>
